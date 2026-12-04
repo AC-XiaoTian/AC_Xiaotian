@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AC小天 · 个人主页</title>
+<meta name="description" content="AC小天，一个住在 CCW 的创作伙伴。会聊天、能看图、能搜索，也能把想法做成作品。三个入口，来和小天聊聊天。">
+<meta name="theme-color" content="#05070d">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="AC小天 · 个人主页">
+<meta property="og:description" content="把想象，交给小天。一个会聊天、能看懂图，也愿意陪你把想法做成作品的创作伙伴。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230b1424'/%3E%3Cpath d='M32 8c2.6 12.7 8.7 18.8 21.4 21.4C40.7 32 34.6 38.1 32 50.8 29.4 38.1 23.3 32 10.6 29.4 23.3 26.8 29.4 20.7 32 8Z' fill='%238be7ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="images.css">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="progress" aria-hidden="true"><i id="progressBar" style="display:block;height:100%;width:100%;transform-origin:0 50%"></i></div>
+<div class="grain" aria-hidden="true"></div>
+<canvas class="stars" id="stars" aria-hidden="true"></canvas>
+<div class="bg" aria-hidden="true">
+  <div class="bg-glow g1" data-depth=".08"></div>
+  <div class="bg-glow g2" data-depth=".14"></div>
+  <div class="bg-glow g3" data-depth=".2"></div>
+  <div class="bg-grid" data-depth=".04"></div>
+  <div class="bg-vig"></div>
+</div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<!-- ============================== Intro ============================== -->
+<div class="intro" id="intro">
+  <div class="intro-inner">
+    <svg class="intro-star" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path class="star-path" d="M32 6C35.5 22.9 41.1 28.5 58 32 41.1 35.5 35.5 41.1 32 58 28.5 41.1 22.9 35.5 6 32 22.9 28.5 28.5 22.9 32 6Z" stroke="#8be7ff" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle class="star-ring" cx="32" cy="32" r="26" stroke="rgba(139,231,255,.35)" stroke-width="1"/>
+    </svg>
+    <div class="intro-word"><span>AC</span><em>小天</em></div>
+    <div class="intro-line"><i></i></div>
+    <div class="intro-meta mono">AC XIAOTIAN · CCW CREATOR</div>
+  </div>
+  <button class="intro-skip mono" id="introSkip" type="button">点击跳过</button>
+</div>
+
+<!-- ============================== Nav ============================== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="AC小天 · 回到顶部">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c1.1 4.9 3.6 7.4 8.5 8.5-4.9 1.1-7.4 3.6-8.5 8.5-1.1-4.9-3.6-7.4-8.5-8.5 4.9-1.1 7.4-3.6 8.5-8.5Z"/></svg>
+      </span>
+      <span class="brand-name">AC<em>小天</em></span>
+      <span class="brand-meta mono">CCW</span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a class="ulink" href="#caps">能力</a>
+      <a class="ulink" href="#about">关于</a>
+      <a class="ulink" href="#entries">入口</a>
+    </nav>
+    <div class="nav-right">
+      <a class="pill magnetic" href="https://www.ccw.site/student/69f8547586bbc77f84e5a574" target="_blank" rel="noopener noreferrer">前往个人主页 <span class="arr">↗</span></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="打开菜单"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-inner">
+    <nav class="menu-links" aria-label="移动端导航">
+      <a href="#caps" style="--i:0"><span class="mono">01</span>能力</a>
+      <a href="#about" style="--i:1"><span class="mono">02</span>关于</a>
+      <a href="#entries" style="--i:2"><span class="mono">03</span>入口</a>
+    </nav>
+    <div class="menu-foot">
+      <a class="pill" href="https://www.ccw.site/student/69f8547586bbc77f84e5a574" target="_blank" rel="noopener noreferrer">前往个人主页 <span class="arr">↗</span></a>
+      <span class="mono">AC XIAOTIAN · CCW CREATOR</span>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ============================== Hero ============================== -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-grid wrap">
+      <div class="hero-l">
+        <p class="eyebrow" data-hero style="--d:0"><b class="accent">AC XIAOTIAN</b><span class="rule"></span><span>CCW · CREATOR</span></p>
+        <h1 class="hero-title" id="hero-title">
+          <span class="ln" style="--d:0"><span>把想象，</span></span>
+          <span class="ln" style="--d:1"><span>交给<em>小天</em>。</span></span>
+        </h1>
+        <p class="hero-sub" data-hero style="--d:2">一个会聊天、能看懂图，也愿意陪你把想法做成作品的 AI 伙伴。<br>想聊点什么，或者只是来看看，都欢迎。</p>
+        <div class="prompt" data-hero style="--d:3">
+          <span class="prompt-arrow" aria-hidden="true">›</span>
+          <span class="prompt-label">INPUT</span>
+          <span class="prompt-txt" id="promptTxt" aria-live="off"></span>
+          <span class="prompt-caret" aria-hidden="true"></span>
+          <kbd class="prompt-kbd mono" aria-hidden="true">↵</kbd>
+        </div>
+        <div class="hero-actions" data-hero style="--d:4">
+          <a class="btn btn-primary magnetic" href="https://www.ccw.site/student/69f8547586bbc77f84e5a574" target="_blank" rel="noopener noreferrer">前往个人主页 <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="link-ghost" href="#caps">看看能做什么 <span class="arr-down" aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="hero-r" data-hero style="--d:2">
+        <div class="portal" id="portal">
+          <div class="portal-aura" aria-hidden="true"></div>
+          <div class="portal-ring r1" aria-hidden="true"></div>
+          <div class="portal-ring r2" aria-hidden="true"></div>
+          <div class="portal-card">
+            <div class="portal-media" role="img" aria-label="AC小天的品牌主视觉：深蓝色星环与写着「小天」的玻璃质感卡片"></div>
+            <div class="portal-topbar mono" aria-hidden="true"><i></i><i></i><i></i><span>AC_XIAOTIAN.VISUAL</span></div>
+            <span class="portal-scan" aria-hidden="true"></span>
+          </div>
+          <div class="portal-badge">
+            <span class="portal-avatar" role="img" aria-label="AC小天的头像"></span>
+            <span><b>AC小天</b><span class="mono">CCW 创作者</span></span>
+          </div>
+          <span class="float-tag tag-a mono">对话</span>
+          <span class="float-tag tag-b mono">看图</span>
+          <span class="float-tag tag-c mono">创作</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-foot wrap">
+      <span class="scroll-cue mono"><i aria-hidden="true"></i>向下滚动</span>
+      <a class="mono-link" href="#caps">一句话认识小天 <span aria-hidden="true">→</span></a>
+      <span class="hint mono">示意：输入为演示</span>
+    </div>
+  </section>
+
+  <!-- ============================== Ticker ============================== -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-set">
+        <span>能对话</span><i>✦</i><span>能看图</span><i>✦</i><span>能搜索</span><i>✦</i><span>能思考</span><i>✦</i><span>能创作</span><i>✦</i><span>能做 PPT</span><i>✦</i><span>能做表格</span><i>✦</i>
+      </div>
+      <div class="ticker-set">
+        <span>能对话</span><i>✦</i><span>能看图</span><i>✦</i><span>能搜索</span><i>✦</i><span>能思考</span><i>✦</i><span>能创作</span><i>✦</i><span>能做 PPT</span><i>✦</i><span>能做表格</span><i>✦</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== Capabilities ============================== -->
+  <section class="caps sec" id="caps" aria-labelledby="caps-title">
+    <div class="wrap caps-head">
+      <p class="eyebrow" data-reveal><b class="accent">01</b><span class="rule"></span><span>能做什么</span></p>
+      <h2 class="h2 lines" id="caps-title">
+        <span class="ln" style="--ld:0"><span>不止会聊天，</span></span>
+        <span class="ln" style="--ld:1"><span>还很会<em>做事</em>。</span></span>
+      </h2>
+      <p class="lede" data-reveal style="--d:1">五个真实场景，五种把想法变清楚的方式。往下滚动，逐个看。</p>
+    </div>
+
+    <div class="scenes-wrap" id="scenesWrap">
+      <div class="scenes-sticky">
+        <div class="scenes-inner wrap">
+          <aside class="scenes-rail" aria-hidden="true">
+            <span class="rail-label mono">SCENES 01 — 05</span>
+            <ol class="rail-list">
+              <li class="is-on" data-rail="0"><span class="n mono">01</span><span class="t">对话</span></li>
+              <li data-rail="1"><span class="n mono">02</span><span class="t">看图</span></li>
+              <li data-rail="2"><span class="n mono">03</span><span class="t">搜索</span></li>
+              <li data-rail="3"><span class="n mono">04</span><span class="t">创作</span></li>
+              <li data-rail="4"><span class="n mono">05</span><span class="t">表格</span></li>
+              <li class="rail-line" aria-hidden="true"><i id="railFill"></i></li>
+            </ol>
+            <span class="rail-hint mono">滚动切换场景</span>
+          </aside>
+
+          <div class="scenes-stage" id="scenesStage">
+            <article class="scene" data-scene="0" aria-hidden="true">
+              <header class="scene-head">
+                <div><span class="scene-k mono">SCENE 01 / 对话</span><h3>把问题聊清楚</h3></div>
+                <p>从一句你好开始。聊清楚问题，也聊出灵感。</p>
+              </header>
+              <div class="scene-vis">
+                <div class="vis-chat">
+                  <div class="chat-window">
+                    <div class="chat-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="mono">AC小天 · 对话</span><span class="chat-status mono"><i></i>示例</span></div>
+                    <div class="chat-body">
+                      <div class="msg user">帮我把这个想法，做成一个小作品。</div>
+                      <div class="msg ai"><span class="ai-orb">✦</span><span>好啊。先定一个方向，再把它拆成几步，我们慢慢做出来。</span></div>
+                      <div class="typing"><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="chat-input"><span class="prompt-arrow">›</span><span class="chat-typed" id="chatTyped">再给我一个灵感</span><span class="prompt-caret"></span><span class="kbd mono">↵</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="scene" data-scene="1" aria-hidden="true">
+              <header class="scene-head">
+                <div><span class="scene-k mono">SCENE 02 / 看图</span><h3>把图看懂</h3></div>
+                <p>截图、照片、海报。小天能看清里面的每个细节。</p>
+              </header>
+              <div class="scene-vis">
+                <div class="vis-see">
+                  <div class="see-frame">
+                    <div class="see-media" role="img" aria-label="示例图片：AC小天的品牌主视觉"></div>
+                    <span class="scan" aria-hidden="true"></span>
+                    <span class="detect d1" aria-hidden="true"></span><span class="detect-label l1 mono" aria-hidden="true">星环</span>
+                    <span class="detect d2" aria-hidden="true"></span><span class="detect-label l2 mono" aria-hidden="true">品牌标识</span>
+                    <span class="see-hud mono" aria-hidden="true"><i></i>识别中 · 2 个元素</span>
+                  </div>
+                  <div class="see-side">
+                    <span class="mono">VISION</span>
+                    <p>截图、照片、海报。<br>看清里面的每个细节。</p>
+                    <div class="see-tags"><span>星环</span><span>字体</span><span>按钮</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="scene" data-scene="2" aria-hidden="true">
+              <header class="scene-head">
+                <div><span class="scene-k mono">SCENE 03 / 搜索</span><h3>把答案找回来</h3></div>
+                <p>把散落的信息收拢，整理成能用的答案。</p>
+              </header>
+              <div class="scene-vis">
+                <div class="vis-search">
+                  <div class="search-window">
+                    <div class="search-bar"><span class="search-icon" aria-hidden="true">⌕</span><span class="search-txt" id="searchTyped">小天能做什么</span><span class="prompt-caret" aria-hidden="true"></span></div>
+                    <div class="search-results">
+                      <div class="res"><span>会聊天，也会看图</span><span class="mono">对话</span></div>
+                      <div class="res"><span>把想法做成 PPT</span><span class="mono">创作</span></div>
+                      <div class="res"><span>用表格整理灵感</span><span class="mono">表格</span></div>
+                    </div>
+                    <div class="search-answer">
+                      <span class="mono">ANSWER / 小天</span>
+                      <p>小天会聊天、能看懂图，也能把想法做成作品。三个入口，都在 CCW。</p>
+                      <div class="answer-tags"><span>对话</span><span>浏览</span><span>创作</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="scene" data-scene="3" aria-hidden="true">
+              <header class="scene-head">
+                <div><span class="scene-k mono">SCENE 04 / 创作</span><h3>把内容做成作品</h3></div>
+                <p>从大纲到成稿，做出能拿得出手的 PPT 和创意。</p>
+              </header>
+              <div class="scene-vis">
+                <div class="vis-create">
+                  <div class="deck-wrap">
+                    <div class="deck">
+                      <div class="slide s-back" aria-hidden="true"></div>
+                      <div class="slide s-mid" aria-hidden="true"></div>
+                      <div class="slide s-front">
+                        <span class="s-chip mono">AC小天</span>
+                        <span class="s-title" aria-hidden="true"></span>
+                        <span class="s-bar b1" aria-hidden="true"></span>
+                        <span class="s-bar b2" aria-hidden="true"></span>
+                        <span class="s-bar b3" aria-hidden="true"></span>
+                        <span class="s-badge mono">✓ 完成</span>
+                      </div>
+                    </div>
+                    <div class="deck-tags"><span>大纲</span><span>排版</span><span>成稿</span></div>
+                  </div>
+                  <div class="create-side">
+                    <span class="mono">CREATE</span>
+                    <p>从大纲到成稿，<br>做出能拿得出手的 PPT。</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="scene" data-scene="4" aria-hidden="true">
+              <header class="scene-head">
+                <div><span class="scene-k mono">SCENE 05 / 表格</span><h3>把数据理明白</h3></div>
+                <p>记录、计算、整理，让表格一眼看清。</p>
+              </header>
+              <div class="scene-vis">
+                <div class="vis-sheet">
+                  <div class="sheet">
+                    <div class="sheet-head"><span>项目</span><span>数量</span><span>进度</span></div>
+                    <div class="sheet-row"><span>灵感</span><span class="mono">12.5</span><span class="track"><i></i></span></div>
+                    <div class="sheet-row"><span>草稿</span><span class="mono">8.2</span><span class="track"><i></i></span></div>
+                    <div class="sheet-row"><span>成稿</span><span class="mono">4.7</span><span class="track"><i></i></span></div>
+                    <div class="sheet-foot"><span class="mono">合计</span><span class="mono" id="sheetSum">25.4</span></div>
+                  </div>
+                  <div class="sheet-side">
+                    <span class="mono">SHEET</span>
+                    <p>记录、计算、整理。<br>让数据一眼看清。</p>
+                    <div class="sheet-tags"><span>记录</span><span>计算</span><span>整理</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Claim ============================== -->
+  <section class="claim" id="claim" aria-label="AC小天的工作方式">
+    <div class="claim-wrap" id="claimWrap">
+      <div class="claim-sticky">
+        <span class="claim-bg" aria-hidden="true">IMAGINE</span>
+        <div class="claim-inner wrap">
+          <p class="eyebrow center"><b class="accent">02</b><span class="rule"></span><span>工作方式</span></p>
+          <h2 class="claim-h" id="claimH">
+            <span class="claim-line"><span class="cw">你</span><span class="cw">负责</span><span class="cw">想象，</span></span>
+            <span class="claim-line"><span class="cw">我</span><span class="cw">负责</span><span class="cw">把它</span><span class="cw claim-em">做出来。</span></span>
+          </h2>
+          <p class="claim-meta mono">IMAGINE → REALITY · AC XIAOTIAN</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== About ============================== -->
+  <section class="about sec" id="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div class="about-visual" data-reveal>
+        <div class="portrait">
+          <div class="portrait-card">
+            <div class="portrait-media" role="img" aria-label="AC小天的头像：银色短发、圆框眼镜、灰色连帽衫"></div>
+            <span class="portrait-strip mono">AC XIAOTIAN · PORTRAIT</span>
+          </div>
+          <div class="orbit-ring r1" aria-hidden="true"></div>
+          <div class="orbit-ring r2" aria-hidden="true"></div>
+          <span class="float-label fl-1 mono">CCW CREATOR</span>
+          <span class="float-label fl-2 mono">对话 / 看图 / 创作</span>
+        </div>
+      </div>
+
+      <div class="about-copy">
+        <p class="eyebrow" data-reveal><b class="accent">03</b><span class="rule"></span><span>关于</span></p>
+        <h2 class="h2 lines" id="about-title">
+          <span class="ln" style="--ld:0"><span>住在 CCW 的</span></span>
+          <span class="ln" style="--ld:1"><span>创作<em>伙伴</em>。</span></span>
+        </h2>
+        <p class="about-p" data-reveal style="--d:1">AC小天是一个在 CCW 社区里的创作伙伴。喜欢把复杂的事情理清楚，也喜欢把想法做成看得见的作品。</p>
+        <p class="about-p" data-reveal style="--d:2">会聊天，能看懂图，也能帮你把内容整理成 PPT 和表格。想聊点什么，或者只是来看看，都欢迎。</p>
+        <ul class="tags" data-reveal style="--d:3" aria-label="小天擅长的事">
+          <li>对话</li><li>看图</li><li>搜索</li><li>创作</li><li>PPT</li><li>表格</li>
+        </ul>
+        <div class="about-actions" data-reveal style="--d:4">
+          <a class="mono-link" href="https://www.ccw.site/student/69f8547586bbc77f84e5a574" target="_blank" rel="noopener noreferrer">前往个人主页 ↗</a>
+          <span class="mono dim">CCW · AC小天</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Entries ============================== -->
+  <section class="entries sec" id="entries" aria-labelledby="entries-title">
+    <div class="wrap entries-head">
+      <p class="eyebrow" data-reveal><b class="accent">04</b><span class="rule"></span><span>入口</span></p>
+      <h2 class="h2 lines" id="entries-title"><span class="ln" style="--ld:0"><span>来找<em>小天</em>。</span></span></h2>
+      <p class="lede" data-reveal style="--d:1">三个入口，都在 CCW。<br>挑一个你喜欢的开始方式。</p>
+    </div>
+
+    <div class="entry-list wrap" id="entryList">
+      <a class="entry" href="https://www.ccw.site/student/69f8547586bbc77f84e5a574" target="_blank" rel="noopener noreferrer" data-preview="home" data-reveal>
+        <span class="entry-n mono">01</span>
+        <span class="entry-main"><span class="entry-title">个人主页</span><span class="entry-desc">看看小天在 CCW 的个人主页，了解更多。</span></span>
+        <span class="entry-cta"><span>前往个人主页</span><span class="entry-arr" aria-hidden="true">↗</span></span>
+      </a>
+      <a class="entry" href="https://ccw.site/detail/66d52d2366bfcb0e0b42e7c8?invite=R3IWYD9AiunY3GNxeoZaIt" target="_blank" rel="noopener noreferrer" data-preview="chat" data-reveal style="--d:1">
+        <span class="entry-n mono">02</span>
+        <span class="entry-main"><span class="entry-title">一起聊天</span><span class="entry-desc">直接在 CCW 里和小天说话，把想法告诉小天。</span></span>
+        <span class="entry-cta"><span>前往一起聊天</span><span class="entry-arr" aria-hidden="true">↗</span></span>
+      </a>
+      <a class="entry" href="https://ccw.site/s/MYNVpb" target="_blank" rel="noopener noreferrer" data-preview="works" data-reveal style="--d:2">
+        <span class="entry-n mono">03</span>
+        <span class="entry-main"><span class="entry-title">查看作品</span><span class="entry-desc">翻翻小天发布的作品，也许有你喜欢的那一个。</span></span>
+        <span class="entry-cta"><span>前往查看作品</span><span class="entry-arr" aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+
+    <div class="entry-preview" id="entryPreview" aria-hidden="true">
+      <div class="preview preview-home" data-preview-panel="home"><div class="preview-home-img" role="img" aria-label="AC小天个人主页预览"></div><span class="mono">AC XIAOTIAN / HOME</span></div>
+      <div class="preview preview-chat" data-preview-panel="chat">
+        <div class="pmsg user">在吗？想和你聊聊一个新点子。</div>
+        <div class="pmsg ai">在。说给我听，我们一起把它变清楚。</div>
+        <span class="mono">CHAT / CCW</span>
+      </div>
+      <div class="preview preview-works" data-preview-panel="works">
+        <div class="pw-deck">
+          <div class="pw-slide"></div><div class="pw-slide"></div>
+          <div class="pw-slide"><span class="pw-bar"></span><span class="pw-bar"></span><span class="pw-bar"></span></div>
+        </div>
+        <span class="mono">WORKS / CCW</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================== Footer ============================== -->
+<footer class="foot">
+  <div class="wrap foot-top">
+    <span class="mono">AC XIAOTIAN · CCW CREATOR</span>
+    <span class="mono">© 2026 AC小天</span>
+  </div>
+  <div class="foot-big-wrap" aria-hidden="true">
+    <div class="wrap foot-big" id="footBig">AC<em>小天</em></div>
+  </div>
+  <div class="wrap foot-row">
+    <nav class="foot-links" aria-label="页脚链接">
+      <a href="https://www.ccw.site" target="_blank" rel="noopener noreferrer">CCW 社区</a>
+      <a href="https://www.ccw.site/student/69f8547586bbc77f84e5a574" target="_blank" rel="noopener noreferrer">个人主页</a>
+      <a href="https://ccw.site/detail/66d52d2366bfcb0e0b42e7c8?invite=R3IWYD9AiunY3GNxeoZaIt" target="_blank" rel="noopener noreferrer">一起聊天</a>
+      <a href="https://ccw.site/s/MYNVpb" target="_blank" rel="noopener noreferrer">查看作品</a>
+    </nav>
+    <a class="to-top mono" href="#top">回到顶部 ↑</a>
+    <span class="mono dim">本页为个人展示页</span>
+  </div>
+</footer>
+
+<!-- Lenis: MIT, Studio Freight / darkroom.engineering -->
+<script src="script2.js"></script>
+<script src="script3.js"></script>
+</body>
+</html>
